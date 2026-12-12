@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.env
+*.py[cod]
+*.sqlite*
+*.db
+*.task
+*.pt
+*.pth
+saida/
+local/
+dados/privado/
+modelos/local/
+*.wav
