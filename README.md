@@ -1,12 +1,14 @@
-# MotionArena · Circuito de luz
+# MotionArena · Light Circuit
 
-Guie um robô por três pistas, recolha células e complete a rota antes de perder a energia. Um diamante vale 10 pontos. Superar uma barreira com salto ou um arco agachado vale 20. A colisão custa uma das três unidades de energia.
+[![Ler em português (PT-BR)](docs/readme-pt-br.svg)](README.pt-BR.md)
 
-![Partida reproduzida pelo próprio motor](docs/demo.gif)
+Guide a robot through three lanes. Collect energy cells, jump over barriers and duck under arches before you run out of energy. Start with the keyboard or control the robot with your movements.
 
-## Rodar com teclado
+![A recorded run played back by the game engine](docs/demo.gif)
 
-Use Python 3.11 ou 3.12 na pasta do jogo. A primeira rota dura seis segundos. O modo livre oferece um minuto com ondas progressivas.
+## Play with the keyboard
+
+Use Python 3.11 or 3.12 in the game folder. The introductory track lasts six seconds. Free play offers one minute of progressively harder waves.
 
 ~~~powershell
 python -m venv .venv
@@ -16,9 +18,16 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m motion_arena ranking
 ~~~
 
-Use as setas laterais, ↓ para abaixar e Espaço para saltar. P pausa, R reinicia, M silencia e Esc encerra. O ranking local guarda as partidas completas. Para rever uma rodada livre use os mesmos valores de `--nivel` e `--semente` com `replay --comandos saida/rodada.jsonl`.
+| Action | Control |
+|---|---|
+| Switch lanes | Left and right arrows |
+| Duck or jump | Hold ↓ or press Space |
+| Pause or restart | P or R |
+| Mute or exit | M or Esc |
 
-## Jogar por movimentos
+The local leaderboard stores completed runs. To replay a free-play round, reuse the same `--nivel` and `--semente` with `replay --comandos saida/rodada.jsonl`.
+
+## Play with body movements
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements-camera.txt
@@ -26,11 +35,11 @@ Use as setas laterais, ↓ para abaixar e Espaço para saltar. P pausa, R reinic
 .\.venv\Scripts\python.exe -m motion_arena jogar --controle camera --indice 0 --nivel livre
 ~~~
 
-Permaneça no centro durante a calibração. Incline o tronco para trocar de faixa e retorne ao centro antes de repetir. Abaixe os quadris para passar pelo arco ou erga ambos os braços para saltar. Ao perder a pose por mais de meio segundo, a partida pausa. Use C para recalibrar, T para teclado e P para retomar. Ajuste a sensibilidade em `config/controles.json`. O [detector MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/python) opera localmente. As gravações são comandos e tempos, sem imagens pessoais.
+Stay centered during calibration. Lean to change lanes and return to center before repeating. Lower your hips to duck or raise both arms to jump. If the pose is lost for more than half a second, the game pauses. Use C to recalibrate, T to switch to the keyboard and P to resume. Adjust sensitivity in [the control settings](config/controles.json). [MediaPipe](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/python) runs locally. Recordings contain commands and timestamps without personal images.
 
-Se a câmera ou o modelo não estiver disponível, a partida aguarda na tela inicial. Pressione **P** para jogar com teclado. Ao retomar uma partida pausada, o robô só volta agachado se a tecla ↓ ou o gesto ainda estiver ativo.
+If the camera or model is missing, the game waits on the start screen. Press **P** to play with the keyboard. After a pause, the robot stays crouched only if the down arrow or gesture is still active.
 
-## Verificar a simulação
+## Verify the replay
 
 ~~~powershell
 .\.venv\Scripts\python.exe -m motion_arena replay --sem-janela --saida saida/partida.json
@@ -38,4 +47,18 @@ Se a câmera ou o modelo não estiver disponível, a partida aguarda na tela ini
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-Espere **70 pontos e 2 de energia**. A barreira B2 causa a colisão. Sem comandos, o robô recolhe duas células e soma 20. O motor usa passos de 20 ms e resolve entradas antes de obstáculos no mesmo instante. Os testes comparam cadências de desenho, saltos de 600 ms, 25 sementes e persistência do ranking. [Captura do jogo](docs/tela.png). Todos os gráficos e sons são gerados pelo código do projeto.
+Expect **70 points and 2 energy units**. Compare the [expected result](esperado/partida.json) with the replay. With no commands the robot picks up two cells and scores 20 points.
+
+| Event | Calculation |
+|---|---|
+| Three diamonds | 3 × 10 = 30 points |
+| Two obstacles cleared | 2 × 20 = 40 points |
+| Collision with barrier B2 | 3 − 1 = 2 energy units |
+
+![Robot and lane layout during the sample run](docs/tela.png)
+
+The engine advances in 20 ms steps. It processes input before obstacles at the same timestamp. Tests compare different rendering rates, 600 ms jumps, 25 seeds and leaderboard persistence. The game code generates the graphics and sounds.
+
+---
+
+[**Developer Christian Sousa**](https://christiansousa.dev)
